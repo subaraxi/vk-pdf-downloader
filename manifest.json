@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "VK PDF Downloader",
+  "version": "2.0.0",
+  "description": "Scan VK discussion topics for PDFs, pick what you want, and download them into folders that mirror the topic tree.",
+  "permissions": ["sidePanel", "downloads", "storage", "unlimitedStorage", "tabs"],
+  "host_permissions": ["*://vk.ru/*", "*://*.vk.ru/*", "*://vk.com/*", "*://*.vk.com/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "VK PDF Downloader" }
+}

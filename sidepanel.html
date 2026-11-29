@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VK PDF Downloader</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="row">
+      <button id="scanBtn" class="primary">Scan this page</button>
+      <label class="depth">Follow links
+        <select id="depth">
+          <option value="0">0 – this topic only</option>
+          <option value="1">1 level</option>
+          <option value="2" selected>2 levels</option>
+          <option value="3">3 levels</option>
+        </select>
+      </label>
+    </div>
+    <div class="row small">
+      <span id="tabInfo">…</span>
+    </div>
+    <div class="row" id="scanRow">
+      <span id="scanStatus"></span>
+      <button id="stopBtn" hidden>Stop</button>
+      <button id="continueBtn" hidden>Continue scan</button>
+    </div>
+    <div class="row filter-row">
+      <input id="searchInput" type="search" placeholder="Filter files…">
+      <select id="extFilter">
+        <option value="">All types</option>
+        <option value="pdf">PDF</option>
+        <option value="cbz">CBZ</option>
+        <option value="cbr">CBR</option>
+        <option value="epub">EPUB</option>
+        <option value="djvu">DJVU</option>
+        <option value="zip">ZIP</option>
+        <option value="rar">RAR</option>
+      </select>
+      <select id="stateFilter">
+        <option value="">All states</option>
+        <option value="new">New only</option>
+        <option value="todo">Not downloaded</option>
+        <option value="fail">Failed</option>
+      </select>
+    </div>
+  </header>
+
+  <main id="tree"><p class="empty">Open a vk.ru topic page, then press <b>Scan this page</b>.</p></main>
+
+  <footer>
+    <div class="row">
+      <span id="selInfo">Nothing selected</span>
+      <label class="small"><input type="checkbox" id="saveInfoCb"> Save _info.md</label>
+    </div>
+    <div class="row">
+      <button id="dlBtn" class="primary" disabled>Download selected</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="retryBtn" hidden>Retry failed</button>
+      <button id="cancelBtn">Cancel queue</button>
+    </div>
+    <div class="row small"><span id="dlInfo"></span></div>
+    <div class="row">
+      <button id="csvBtn">Save catalog.csv</button>
+      <button id="ariaBtn" title="Export selected (or all visible un-downloaded) files for aria2c">Export aria2c</button>
+      <button id="folderBtn">Open downloads folder</button>
+    </div>
+  </footer>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
