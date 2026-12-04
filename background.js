@@ -63,21 +63,38 @@ function hostFromUrl(url) {
   return m ? m[1].toLowerCase() : 'vk.ru';
 }
 
+// Names must be valid on Windows, macOS and Linux. Windows is the strictest:
+// no <>:"/\|?*, no trailing dot/space, no reserved device names, and paths over
+// ~260 characters fail (the user's Downloads folder itself takes ~30-60 of those).
+const WIN_RESERVED = /^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³])(\.|$)/i;
+const MAX_DIR = 120;   // VK-Downloads/<topic>/<sub-topic>/... (relative to Downloads)
+const MAX_PATH = 180;  // dir + "/" + file name
+
+function cut(s, max) {
+  // Count and cut by UTF-16 units (what Windows counts) without splitting an emoji in half.
+  if (s.length <= max) return s;
+  let out = '';
+  for (const ch of s) {
+    if (out.length + ch.length > max) break;
+    out += ch;
+  }
+  return out;
+}
+
 function clean(s, max = 80) {
-  s = String(s || '')
+  const strip = (x) => x.replace(/\s+/g, ' ').trim().replace(/^[.\s]+|[.\s]+$/g, '');
+  s = strip(String(s || '')
     .normalize('NFC')
     .replace(/[\/\\]/g, ' - ')
-    .replace(/[<>:"|?*~\x00-\x1f\x7f]/g, '_')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/^[.\s]+|[.\s]+$/g, '');
-  if (s.length > max) s = s.slice(0, max).trim();
+    .replace(/[<>:"|?*~\x00-\x1f\x7f]/g, '_'));
+  s = strip(cut(s, max));
+  if (WIN_RESERVED.test(s)) s = '_' + s;
   return s || '_';
 }
-function cleanFile(name, ext = 'pdf') {
+function cleanFile(name, ext = 'pdf', max = 150) {
   const safeExt = String(ext || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '') || 'pdf';
   const base = String(name).replace(new RegExp(`\\.${safeExt}$`, 'i'), '');
-  return clean(base, 150) + '.' + safeExt;
+  return clean(base, Math.max(20, max - safeExt.length - 1)) + '.' + safeExt;
 }
 
 function folderChain(nodeKey) {
@@ -90,13 +107,22 @@ function folderChain(nodeKey) {
     chain.unshift(n.parent ? (n.label || n.title) : (n.title || n.label));
     k = n.parent;
   }
-  return chain.map((c) => clean(c));
+  // Shorten every folder name evenly until the whole chain fits in MAX_DIR. This depends
+  // only on the topic chain, so all files of one topic always land in the same folder.
+  let max = 80;
+  let parts = chain.map((c) => clean(c, max));
+  const len = (p) => [ROOT_FOLDER, ...p].join('/').length;
+  while (len(parts) > MAX_DIR && max > 12) {
+    max -= 4;
+    parts = chain.map((c) => clean(c, max));
+  }
+  return parts;
 }
 
 function pdfTarget(nodeKey, pdf) {
   const ext = pdf.ext || 'pdf';
   const dir = [ROOT_FOLDER, ...folderChain(nodeKey)].join('/');
-  const out = cleanFile(pdf.name, ext);
+  const out = cleanFile(pdf.name, ext, Math.min(150, MAX_PATH - dir.length - 1));
   return { ext, dir, out, path: `${dir}/${out}` };
 }
 
