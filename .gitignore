@@ -3,3 +3,7 @@
 Thumbs.db
 node_modules/
 dist/
+
+# raw, unredacted screen captures: never commit
+store-assets/raw/
+store-assets/shots.json
