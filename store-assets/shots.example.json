@@ -1,5 +1,5 @@
 [
   {"src": "raw/1-scan.png",     "caption": "Scan a topic",           "crop": [0, 0, 1920, 1080], "blur": []},
   {"src": "raw/2-pick.png",     "caption": "Pick files",             "blur": []},
-  {"src": "raw/3-download.png", "caption": "Download into folders",  "blur": []}
+  {"src": "raw/3-download.png", "caption": "Keep browsing while files download", "blur": []}
 ]
