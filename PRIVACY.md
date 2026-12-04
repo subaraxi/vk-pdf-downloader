@@ -67,8 +67,7 @@ with a new "Last updated" date.
 
 ## Contact
 
-Questions about this policy: open an issue on the project's page, or email
-**[YOUR SUPPORT EMAIL]**.
+Questions about this policy: email **[YOUR SUPPORT EMAIL]**.
 
 _PDF Downloader for VK Topics is an independent project. It is not affiliated with, endorsed
 by or sponsored by VK._
