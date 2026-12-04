@@ -13,7 +13,7 @@ Build the upload zip with `./tools/package.sh`. It creates `dist/vk-pdf-download
 **Summary (max 132 chars, already in manifest):**
 Find PDF and e-book files in VK discussion topics, pick the ones you want, and download them into tidy folders.
 
-**Category:** Productivity (or Tools)
+**Category:** Productivity → Tools
 
 **Homepage URL:** https://github.com/subaraxi/vk-pdf-downloader
 
