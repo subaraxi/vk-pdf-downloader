@@ -50,7 +50,8 @@ PDF Downloader for VK Topics is an independent project and is not affiliated wit
 **Graphics you still need to make:**
 - Store icon 128×128: use `icons/icon128.png`
 - At least 1 screenshot, **1280×800** (or 640×400): side panel open next to a VK topic, with a scanned tree
-- Optional small promo tile 440×280
+- Optional small promo tile 440×280: ready in `store-assets/small-promo-440x280.png`
+- Screenshots (1280×800 PNG, no alpha): `store-assets/screenshots/screenshot-1.png` … `screenshot-N.png`, upload in that order. Rebuild them from raw captures with `python3 tools/make_screenshots.py --spec store-assets/shots.json` (copy `shots.example.json`; raw captures go in `store-assets/raw/`, which git ignores)
 
 ---
 
