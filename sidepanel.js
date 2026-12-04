@@ -1,6 +1,16 @@
 // Side panel: shows the scanned tree with checkboxes, sends commands to background.js.
 const $ = (id) => document.getElementById(id);
 const send = (msg) => chrome.runtime.sendMessage(msg);
+const ROOT_FOLDER = 'VK-Downloads'; // keep in sync with background.js
+const EMPTY_HTML = `<div class="empty">
+  <p><b>How to use</b></p>
+  <ol>
+    <li>Open a VK discussion topic (an address like <code>vk.com/topic-123_456</code>).</li>
+    <li>Choose how many levels of linked topics to follow, then press <b>Scan this page</b>.</li>
+    <li>Tick the files you want and press <b>Download selected</b>.</li>
+  </ol>
+  <p class="small">Files are saved in your Downloads folder under <code>${ROOT_FOLDER}/</code>, in sub-folders that match the topics.</p>
+</div>`;
 
 function loadOpenSet() {
   try {
@@ -212,7 +222,7 @@ function render() {
   const tree = $('tree');
   const scroll = tree.scrollTop;
   if (!S.roots.length) {
-    tree.innerHTML = '<p class="empty">Open a vk.ru topic page, then press <b>Scan this page</b>.</p>';
+    tree.innerHTML = EMPTY_HTML;
   } else {
     const guard = new Set();
     const html = S.roots.map((k) => renderNode(k, guard)).join('');
@@ -234,7 +244,7 @@ function render() {
   const total = (sc.done || 0) + (sc.queue ? sc.queue.length : 0);
   const allPdfs = S.roots.flatMap((k) => subtreePdfs(k));
   $('scanStatus').textContent = sc.running
-    ? `Scanning ${sc.done + 1}/${total}: ${sc.current || ''} · found ${allPdfs.length} PDFs (${gb(allPdfs.reduce((s, p) => s + (p.size || 0), 0))})`
+    ? `Scanning ${sc.done + 1}/${total}: ${sc.current || ''} · found ${allPdfs.length} files (${gb(allPdfs.reduce((s, p) => s + (p.size || 0), 0))})`
     : sc.message || '';
   $('stopBtn').hidden = !sc.running;
   $('continueBtn').hidden = sc.running || !(sc.queue && sc.queue.length);
@@ -313,10 +323,14 @@ async function updateTab() {
   tabUrl = (t && t.url) || '';
   const ok = /vk\.(com|ru)\/topic-?\d+_\d+/.test(tabUrl);
   $('scanBtn').disabled = !ok;
-  $('tabInfo').textContent = ok ? `This tab: ${(t.title || '').split('|')[0].trim()}` : 'This tab is not a VK topic page.';
+  $('tabInfo').textContent = ok
+    ? `This tab: ${(t.title || '').split('|')[0].trim()}`
+    : 'Open a VK discussion topic (vk.com/topic-…) to scan it.';
 }
 chrome.tabs.onActivated.addListener(updateTab);
-chrome.tabs.onUpdated.addListener((_id, info) => { if (info.url || info.title) updateTab(); });
+// No "tabs" permission: URL/title are only visible for VK tabs, so refresh on any change.
+chrome.tabs.onUpdated.addListener((_id, info) => { if (info.url || info.title || info.status) updateTab(); });
+chrome.windows.onFocusChanged.addListener(() => updateTab());
 
 // ---------- events ----------
 $('tree').addEventListener('click', async (e) => {
@@ -392,6 +406,14 @@ $('pauseBtn').onclick = () => send({ cmd: S.dl.paused ? 'resume' : 'pause' });
 $('retryBtn').onclick = () => send({ cmd: 'retryFailed' });
 $('cancelBtn').onclick = () => { if (confirm('Stop running downloads and empty the queue? Finished files stay.')) send({ cmd: 'cancelAll' }); };
 $('folderBtn').onclick = () => chrome.downloads.showDefaultFolder();
+$('clearBtn').onclick = async () => {
+  if (!confirm('Delete everything this extension has stored (scanned topics, download history, settings)?\nFiles already downloaded stay on your computer.')) return;
+  const r = await send({ cmd: 'clearAll' });
+  if (!r || !r.ok) { showError(r); return; }
+  selected.clear(); open.clear(); localStorage.clear();
+  if (saveInfoCb) saveInfoCb.checked = false;
+  await reload();
+};
 
 $('csvBtn').onclick = async () => {
   const rows = [['root', 'folder', 'file', 'size_MB', 'date', 'status', 'link']];
@@ -411,7 +433,7 @@ $('csvBtn').onclick = async () => {
   const csv = '\uFEFF' + rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
   try {
-    await chrome.downloads.download({ url, filename: 'VK-BD/catalog.csv', conflictAction: 'overwrite', saveAs: false });
+    await chrome.downloads.download({ url, filename: `${ROOT_FOLDER}/catalog.csv`, conflictAction: 'overwrite', saveAs: false });
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
@@ -441,7 +463,7 @@ $('ariaBtn').onclick = async () => {
   if (!r.count) { alert('No files to export.'); return; }
   const url = URL.createObjectURL(new Blob([r.text], { type: 'text/plain;charset=utf-8' }));
   try {
-    await chrome.downloads.download({ url, filename: 'VK-BD/aria2c-queue.txt', conflictAction: 'overwrite', saveAs: false });
+    await chrome.downloads.download({ url, filename: `${ROOT_FOLDER}/aria2c-queue.txt`, conflictAction: 'overwrite', saveAs: false });
   } finally {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }

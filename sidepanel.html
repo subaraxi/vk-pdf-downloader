@@ -9,7 +9,7 @@
   <header>
     <div class="row">
       <button id="scanBtn" class="primary">Scan this page</button>
-      <label class="depth">Follow links
+      <label class="depth" title="Topics often link to other topics. Choose how deep to follow those links.">Follow links
         <select id="depth">
           <option value="0">0 – this topic only</option>
           <option value="1">1 level</option>
@@ -27,8 +27,8 @@
       <button id="continueBtn" hidden>Continue scan</button>
     </div>
     <div class="row filter-row">
-      <input id="searchInput" type="search" placeholder="Filter files…">
-      <select id="extFilter">
+      <input id="searchInput" type="search" placeholder="Filter files…" aria-label="Filter files by name">
+      <select id="extFilter" aria-label="File type">
         <option value="">All types</option>
         <option value="pdf">PDF</option>
         <option value="cbz">CBZ</option>
@@ -38,7 +38,7 @@
         <option value="zip">ZIP</option>
         <option value="rar">RAR</option>
       </select>
-      <select id="stateFilter">
+      <select id="stateFilter" aria-label="Download state">
         <option value="">All states</option>
         <option value="new">New only</option>
         <option value="todo">Not downloaded</option>
@@ -47,12 +47,12 @@
     </div>
   </header>
 
-  <main id="tree"><p class="empty">Open a vk.ru topic page, then press <b>Scan this page</b>.</p></main>
+  <main id="tree"></main>
 
   <footer>
     <div class="row">
       <span id="selInfo">Nothing selected</span>
-      <label class="small"><input type="checkbox" id="saveInfoCb"> Save _info.md</label>
+      <label class="small" title="Also save the topic's first post as _info.md in each folder"><input type="checkbox" id="saveInfoCb"> Save topic description</label>
     </div>
     <div class="row">
       <button id="dlBtn" class="primary" disabled>Download selected</button>
@@ -62,10 +62,12 @@
     </div>
     <div class="row small"><span id="dlInfo"></span></div>
     <div class="row">
-      <button id="csvBtn">Save catalog.csv</button>
+      <button id="csvBtn" title="Save a spreadsheet listing every file found">Save catalog.csv</button>
       <button id="ariaBtn" title="Export selected (or all visible un-downloaded) files for aria2c">Export aria2c</button>
       <button id="folderBtn">Open downloads folder</button>
+      <button id="clearBtn" title="Delete all scanned topics and download history stored by this extension">Clear all data</button>
     </div>
+    <p class="note">All data stays on this device. Not affiliated with or endorsed by VK. Only download files you have the right to.</p>
   </footer>
   <script src="sidepanel.js"></script>
 </body>

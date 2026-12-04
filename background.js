@@ -3,13 +3,14 @@
 //   1. SCAN: fetch topic pages one by one (no tab), read them with vkparse.js,
 //      follow links to other topics (up to the chosen depth), and store the tree.
 //   2. DOWNLOAD: a queue that runs 2 downloads at a time through chrome.downloads and
-//      saves each file under  VK-BD/<Index>/<Category>/<Series>/<file>.pdf
-// Everything is kept in chrome.storage.local, so it survives a Brave restart.
+//      saves each file under  VK-Downloads/<Topic>/<Sub-topic>/…/<file>.pdf
+// Everything is kept in chrome.storage.local on this device (survives a browser restart).
+// Nothing is ever sent anywhere except the VK pages and files you ask for.
 
 const PAGE_SIZE = 20;          // VK shows 20 posts per topic page (?offset=0,20,40…)
 const MAX_PAGES = 200;         // safety stop per topic
 const PARALLEL_DOWNLOADS = 2;
-const ROOT_FOLDER = 'VK-BD';
+const ROOT_FOLDER = 'VK-Downloads';
 
 chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
 
@@ -538,10 +539,10 @@ async function removeLeftover(id, state) {
   } catch (e) {
     console.warn('leftover not removed', id, e);
   }
-  chrome.downloads.erase({ id }).catch(() => {}); // and drop it from brave://downloads
+  chrome.downloads.erase({ id }).catch(() => {}); // and drop it from the browser's downloads list
 }
 
-// When the queue has finished: write VK-BD/Failed downloads.md (per comic: tried, downloaded, failed + why).
+// When the queue has finished: write VK-Downloads/Failed downloads.md (per folder: tried, downloaded, failed + why).
 // Waits 3 s so several downloads ending together write it once.
 let reportTimer = null;
 function scheduleFailedReport() {
@@ -551,7 +552,7 @@ function scheduleFailedReport() {
 async function writeFailedReport() {
   await load();
   if (S.dl.queue.length || Object.keys(S.dl.active).length) return; // started again meanwhile
-  const { text } = buildFailedReport(S.dl);
+  const { text } = buildFailedReport(S.dl, new Date(), ROOT_FOLDER);
   const url = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(text);
   const path = `${ROOT_FOLDER}/Failed downloads.md`;
   try {
@@ -669,6 +670,16 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         S.roots = S.roots.filter((k) => k !== msg.key);
         pruneOrphanedNodes();
         await save('roots', 'nodes', 'scan');
+        return { ok: true };
+      }
+      case 'clearAll': {
+        // Privacy: wipe everything this extension stored. Files already on disk are not touched.
+        S.scan.running = false;
+        for (const id of Object.keys(S.dl.active)) await chrome.downloads.cancel(Number(id)).catch(() => {});
+        pendingByUrl.clear();
+        S = EMPTY();
+        await chrome.storage.local.clear();
+        await save();
         return { ok: true };
       }
       case 'forgetDone': {
