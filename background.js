@@ -669,6 +669,8 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
       case 'removeRoot': {
         S.roots = S.roots.filter((k) => k !== msg.key);
         pruneOrphanedNodes();
+        // Last tree removed: drop the stale "Scan finished." line above the empty panel.
+        if (!S.roots.length && !S.scan.running) S.scan.message = '';
         await save('roots', 'nodes', 'scan');
         return { ok: true };
       }

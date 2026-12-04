@@ -23,7 +23,8 @@ Spec file (JSON list; every key except "src" is optional):
     {"src": "raw/1.png", "caption": "Scan a topic",
      "crop": [0, 80, 1920, 1000],          # x, y, w, h: cut away tab strip/bookmarks
      "blur": [[1700, 0, 220, 60]],         # boxes to blur (avatar, names...)
-     "box":  [[300, 400, 500, 30]]},       # boxes to cover with solid grey
+     "box":  [[300, 400, 500, 30]],        # boxes to cover with solid grey
+     "highlight": [[1491, 6, 130, 38]]},  # red frame around a button
     {"src": "raw/2.png", "caption": "Pick files"}
   ]
 Coordinates are always in the RAW capture's pixels and are applied before
@@ -89,10 +90,23 @@ def redact(im, blurs, boxes):
     return im
 
 
-def compose(src, caption=None, crop=None, blurs=(), boxes=(), size=(1280, 800)):
+def highlight(im, boxes, size):
+    if not boxes:
+        return im
+    d = ImageDraw.Draw(im)
+    # scale the stroke so it stays ~4 px thick in the final 1280x800 image
+    w = max(3, round(4 * max(im.width / size[0], im.height / size[1]) * 0.8))
+    for x, y, bw, bh in boxes:
+        d.rounded_rectangle((x, y, x + bw - 1, y + bh - 1), radius=w * 2,
+                            outline=(230, 30, 30), width=w)
+    return im
+
+
+def compose(src, caption=None, crop=None, blurs=(), boxes=(), size=(1280, 800), marks=()):
     W, H = size
     im = to_rgb(Image.open(src))
     im = redact(im, blurs, boxes)
+    im = highlight(im, marks, size)
     if crop:
         x, y, w, h = crop
         im = im.crop((x, y, x + w, y + h))
@@ -167,6 +181,8 @@ def main():
     ap.add_argument("--caption", action="append", default=[], help="caption, once per image, in order")
     ap.add_argument("--blur", action="append", type=parse_box, default=[], help="x,y,w,h (all images)")
     ap.add_argument("--box", action="append", type=parse_box, default=[], help="x,y,w,h solid cover")
+    ap.add_argument("--highlight", action="append", type=parse_box, default=[],
+                    help="x,y,w,h red frame (all images)")
     ap.add_argument("--crop", type=parse_box, help="x,y,w,h (all images)")
     ap.add_argument("--small", action="store_true", help="640x400 instead of 1280x800")
     ap.add_argument("--jpeg", action="store_true", help="write JPEG instead of PNG")
@@ -190,10 +206,11 @@ def main():
         for e in json.loads(Path(a.spec).read_text()):
             src = Path(e["src"]).expanduser()
             jobs.append(dict(src=src if src.is_absolute() else base / src, caption=e.get("caption"),
-                             crop=e.get("crop"), blurs=e.get("blur", []), boxes=e.get("box", [])))
+                             crop=e.get("crop"), blurs=e.get("blur", []), boxes=e.get("box", []),
+                             marks=e.get("highlight", [])))
     for i, p in enumerate(a.images):
         jobs.append(dict(src=Path(p).expanduser(), caption=a.caption[i] if i < len(a.caption) else None,
-                         crop=a.crop, blurs=a.blur, boxes=a.box))
+                         crop=a.crop, blurs=a.blur, boxes=a.box, marks=a.highlight))
     if len(jobs) > 5:
         sys.exit("The store accepts at most 5 screenshots.")
     if not jobs and not a.promo:
@@ -203,7 +220,7 @@ def main():
     ok = True
     ext = "jpg" if a.jpeg else "png"
     for n, j in enumerate(jobs, 1):
-        img = compose(j["src"], j["caption"], j["crop"], j["blurs"], j["boxes"], size)
+        img = compose(j["src"], j["caption"], j["crop"], j["blurs"], j["boxes"], size, j["marks"])
         dest = out / f"screenshot-{n}.{ext}"
         img.save(dest, quality=92) if a.jpeg else img.save(dest, optimize=True)
         ok &= check(dest, size)
