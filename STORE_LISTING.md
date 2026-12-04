@@ -15,6 +15,10 @@ Find PDF and e-book files in VK discussion topics, pick the ones you want, and d
 
 **Category:** Productivity (or Tools)
 
+**Homepage URL:** https://github.com/subaraxi/vk-pdf-downloader
+
+**Support URL:** https://github.com/subaraxi/vk-pdf-downloader/issues
+
 **Language:** English
 
 **Description:**
@@ -85,7 +89,8 @@ Tick all three certifications:
 - ☑ I do not use or transfer user data for purposes unrelated to my item's single purpose
 - ☑ I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** a public URL to `PRIVACY.md` (see the hosting note in the README).
+**Privacy policy URL:** https://github.com/subaraxi/vk-pdf-downloader/blob/main/PRIVACY.md
+> Make the repository public **before** you press Submit: reviewers open this link, and a private repo shows them a 404.
 
 ---
 
