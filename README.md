@@ -1,4 +1,4 @@
-# VK PDF Downloader (v2.0.0)
+# PDF Downloader for VK Topics (v2.0.0)
 
 Manifest V3 browser extension for Chrome, Edge and Brave. It scans VK discussion topics for attached documents
 (PDF, EPUB, DJVU, CBZ, CBR, ZIP, RAR), mirrors the topic tree into folders, and downloads the files you pick.

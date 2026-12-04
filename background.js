@@ -1,4 +1,4 @@
-// VK PDF Downloader — background service worker.
+// PDF Downloader for VK Topics — background service worker.
 // Two jobs:
 //   1. SCAN: fetch topic pages one by one (no tab), read them with vkparse.js,
 //      follow links to other topics (up to the chosen depth), and store the tree.

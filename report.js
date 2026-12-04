@@ -38,7 +38,7 @@ function buildFailedReport(dl, now = new Date(), root = 'VK-Downloads') {
   const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][now.getMonth()];
   const when = `${pad(now.getDate())} ${mon} ${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const L = ['# Failed downloads', '',
-    `Written ${when} by the VK PDF Downloader extension, each time the download queue finishes.`, '',
+    `Written ${when} by the PDF Downloader for VK Topics extension, each time the download queue finishes.`, '',
     `**${nOk} downloaded, ${nBad} failed, in ${series.length} folders.** ` +
     'Only folders with at least one failed file are listed. "Tried" counts only files you ticked and downloaded.', '',
     `| Folder (in \`${root}/\`) | Tried | Downloaded | Failed |`, '|---|---|---|---|'];

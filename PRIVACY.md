@@ -1,8 +1,8 @@
-# Privacy Policy: VK PDF Downloader
+# Privacy Policy: PDF Downloader for VK Topics
 
 _Last updated: 4 December 2026_
 
-VK PDF Downloader ("the extension") is a browser extension that finds document
+PDF Downloader for VK Topics ("the extension") is a browser extension that finds document
 files (PDF, EPUB, DJVU, CBZ, CBR, ZIP, RAR) attached to VK discussion topics and
 downloads the ones you choose. This policy explains what data the extension
 handles and what it does with it.
@@ -70,5 +70,5 @@ with a new "Last updated" date.
 Questions about this policy: open an issue on the project's page, or email
 **[YOUR SUPPORT EMAIL]**.
 
-_VK PDF Downloader is an independent project. It is not affiliated with, endorsed
+_PDF Downloader for VK Topics is an independent project. It is not affiliated with, endorsed
 by or sponsored by VK._
