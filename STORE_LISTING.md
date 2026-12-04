@@ -36,6 +36,7 @@ FEATURES
 • Spots missing volumes in numbered series
 • Pause, resume and retry failed downloads; expired links are refreshed automatically
 • Export a catalog (CSV) or an aria2c download list
+• Works on Windows, macOS, Linux and ChromeOS: folder and file names are made safe for every system
 
 PRIVACY
 • No account, no analytics, no tracking, no ads
