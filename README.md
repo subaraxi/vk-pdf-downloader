@@ -3,6 +3,11 @@
 Manifest V3 browser extension for Chrome, Edge and Brave. It scans VK discussion topics for attached documents
 (PDF, EPUB, DJVU, CBZ, CBR, ZIP, RAR), mirrors the topic tree into folders, and downloads the files you pick.
 
+## Screenshots
+![Scan a topic: the side panel next to a VK topic, with the Scan this page button highlighted](store-assets/screenshots/screenshot-1.png)
+
+![Keep browsing while files download: the side panel keeps working while another site is open](store-assets/screenshots/screenshot-2.png)
+
 ## How to use
 1. Open a VK discussion topic (`vk.com/topic-123_456`).
 2. Click the extension icon to open the side panel, then press **Scan this page**.
