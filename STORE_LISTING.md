@@ -7,10 +7,8 @@ Build the upload zip with `./tools/package.sh`. It creates `dist/vk-pdf-download
 
 ## Store listing tab
 
-**Name:** VK PDF Downloader
-> Trademark note: listings named "<Brand> Something" can be flagged for implying
-> they are official. If review rejects it, rename to **"PDF Downloader for VK Topics"**
-> (change `name` in `manifest.json`). The disclaimer below is already in place.
+**Name:** PDF Downloader for VK Topics
+> Uses the "<Product> for <Brand>" form, which the store accepts for third-party tools.
 
 **Summary (max 132 chars, already in manifest):**
 Find PDF and e-book files in VK discussion topics, pick the ones you want, and download them into tidy folders.
@@ -46,7 +44,7 @@ PRIVACY
 
 Please download only files you have the right to download.
 
-VK PDF Downloader is an independent project and is not affiliated with or endorsed by VK.
+PDF Downloader for VK Topics is an independent project and is not affiliated with or endorsed by VK.
 ```
 
 **Graphics you still need to make:**

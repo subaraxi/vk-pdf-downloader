@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "VK PDF Downloader",
-  "short_name": "VK PDF DL",
+  "name": "PDF Downloader for VK Topics",
+  "short_name": "VK Topic PDFs",
   "version": "2.0.0",
   "description": "Find PDF and e-book files in VK discussion topics, pick the ones you want, and download them into tidy folders.",
   "minimum_chrome_version": "116",
@@ -16,7 +16,7 @@
   "background": { "service_worker": "background.js" },
   "side_panel": { "default_path": "sidepanel.html" },
   "action": {
-    "default_title": "VK PDF Downloader",
+    "default_title": "PDF Downloader for VK Topics",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"
