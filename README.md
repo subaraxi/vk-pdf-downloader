@@ -28,8 +28,8 @@ See [PRIVACY.md](PRIVACY.md).
 
 ## Publish to the Chrome Web Store
 1. `./tools/package.sh` builds `dist/vk-pdf-downloader-<version>.zip` with only the runtime files.
-2. Host `PRIVACY.md` at a public URL. This repo is private, so use a public GitHub Gist, GitHub Pages
-   from a public repo, or Google Sites. Then fill in `[YOUR SUPPORT EMAIL]` in it.
+2. The privacy policy is `PRIVACY.md` in this repository: https://github.com/subaraxi/vk-pdf-downloader/blob/main/PRIVACY.md
+   (the repository must be public before you submit, or reviewers see a 404).
 3. Follow [STORE_LISTING.md](STORE_LISTING.md) for every dashboard field (description,
    permission justifications, data-usage answers).
 4. For updates, bump `version` in `manifest.json` before packaging.

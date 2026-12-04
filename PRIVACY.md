@@ -67,7 +67,8 @@ with a new "Last updated" date.
 
 ## Contact
 
-Questions about this policy: email **[YOUR SUPPORT EMAIL]**.
+Questions about this policy: email **redopenguino@gmail.com**, or open an issue at
+<https://github.com/subaraxi/vk-pdf-downloader/issues>.
 
 _PDF Downloader for VK Topics is an independent project. It is not affiliated with, endorsed
 by or sponsored by VK._
