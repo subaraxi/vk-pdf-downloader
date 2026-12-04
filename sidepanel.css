@@ -56,3 +56,9 @@ select { font: inherit; }
 .x { border: 0; background: none; color: var(--muted); padding: 0 4px; }
 .forget-btn { border: 0; background: none; color: var(--muted); padding: 0 4px; font-size: 12px; line-height: 1; border-radius: 4px; }
 .forget-btn:hover { color: var(--fg); background: var(--line); }
+
+.empty ol { margin: 6px 0; padding-left: 20px; }
+.empty li { margin: 4px 0; }
+.empty code, .note code { font-size: 11px; background: var(--row); padding: 0 3px; border-radius: 3px; }
+.note { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
+#clearBtn { margin-left: auto; color: var(--bad); }
